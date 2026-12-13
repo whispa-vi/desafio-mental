@@ -4,7 +4,7 @@ import { useAuth } from "../hooks/useAuth.js";
 import FormField from "../components/FormField.jsx";
 import Message from "../components/Message.jsx";
 
-// Inicio de sesión del panel: pantalla propia, solo para administradores
+// separate login screen for the panel, admins only
 export default function PanelLoginPage() {
   const { user, isAdmin, restoring, login } = useAuth();
   const navigate = useNavigate();

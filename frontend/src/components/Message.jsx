@@ -1,11 +1,11 @@
-// Caja de mensaje con los estilos del Parcial I: ok, error, info, cargando.
-// `items` muestra una lista (por ejemplo, los errores de un formulario).
+// message box using the Parcial I styles: ok, error, info, loading
+// `items` renders a list (e.g. form errors)
 export default function Message({ type = "info", children, items }) {
   return (
     <div className={`resultado ${type}`} role={type === "error" ? "alert" : "status"}>
       {items && items.length > 0 ? (
         <ul>
-          {/* Sin repetidos: el servidor puede enviar el mismo mensaje para varios campos */}
+          {/* dedupe - server can send the same message for several fields */}
           {[...new Set(items)].map((item) => (
             <li key={item}>{item}</li>
           ))}

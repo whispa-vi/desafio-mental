@@ -10,10 +10,10 @@ export const questionRoutes = Router();
 
 const onlyAdmin = [authenticate, authorize(Role.ADMIN)];
 
-// Cualquier usuario con sesión: categorías y cantidad de preguntas
+// any logged in user: categories + question count
 questionRoutes.get("/categories", authenticate, QuestionController.getCategories);
 
-// Solo ADMIN: gestión del banco de preguntas
+// ADMIN only: manage the question bank
 questionRoutes.get("/", onlyAdmin, QuestionController.getAll);
 questionRoutes.get("/:id", onlyAdmin, QuestionController.getById);
 questionRoutes.post("/", onlyAdmin, validate(createQuestionSchema), QuestionController.create);

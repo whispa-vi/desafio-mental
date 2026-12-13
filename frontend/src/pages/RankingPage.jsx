@@ -8,7 +8,7 @@ import Message from "../components/Message.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
 import EmptyItem from "../components/EmptyItem.jsx";
 
-// En el podio se muestran 2.º, 1.º y 3.º (el primero en el centro)
+// podium order is 2nd, 1st, 3rd so the winner sits in the middle
 const PODIUM_ORDER = [1, 0, 2];
 
 export default function RankingPage() {

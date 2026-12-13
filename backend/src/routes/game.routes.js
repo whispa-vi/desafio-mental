@@ -6,7 +6,7 @@ import { startGameSchema, answerSchema } from "../dtos/game.dto.js";
 
 export const gameRoutes = Router();
 
-// Todas las rutas de partidas necesitan sesión; cada usuario ve solo sus partidas.
+// all game routes need a session, users only see their own games
 gameRoutes.post("/", authenticate, validate(startGameSchema), GameController.start);
 gameRoutes.get("/history", authenticate, GameController.history);
 gameRoutes.get("/:id", authenticate, GameController.getResult);

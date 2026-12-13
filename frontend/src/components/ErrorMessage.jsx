@@ -1,6 +1,6 @@
 import Message from "./Message.jsx";
 
-// Error de una petición con botón para reintentar
+// request error + retry button
 export default function ErrorMessage({ error, onRetry }) {
   return (
     <>

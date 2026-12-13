@@ -13,7 +13,7 @@ function secondsBetween(from, to) {
   return Math.round((to - from) / 1000);
 }
 
-// La pregunta como la ve el jugador: SIN la respuesta correcta.
+// what the player sees - no correct answer here
 function toPlayerQuestion(answer, total) {
   return {
     questionId: answer.question.id,
@@ -40,7 +40,7 @@ function toSummary(game) {
 }
 
 export class GameModel {
-  // Partida del usuario o 404 (no se revela si existe una partida de otro usuario)
+  // user's own game or 404 (don't leak that someone else's game exists)
   static async findOwn(userId, gameId) {
     const game = await prisma.game.findUnique({ where: { id: gameId }, include: withAnswers });
     if (!game || game.userId !== userId) {
@@ -49,7 +49,7 @@ export class GameModel {
     return game;
   }
 
-  // Como en el Parcial I: una partida sin terminar queda registrada como abandonada
+  // same as Parcial I: an unfinished game gets saved as abandoned
   static async abandonUnfinished(userId) {
     const unfinished = await prisma.game.findMany({ where: { userId, status: null } });
     const now = new Date();
@@ -194,7 +194,7 @@ export class GameModel {
           correctIndex: answer.question.correctIndex,
           isCorrect: answer.isCorrect,
           points: answer.points,
-          // Segundos que tardó en responder (desde que se mostró la pregunta)
+          // seconds it took to answer, counted from when the question was shown
           seconds: answer.shownAt && answer.answeredAt
             ? Math.max(0, Math.round((answer.answeredAt - answer.shownAt) / 100) / 10)
             : null,

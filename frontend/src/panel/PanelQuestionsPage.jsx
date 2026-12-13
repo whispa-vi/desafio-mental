@@ -10,7 +10,7 @@ import ConfirmModal from "../components/ConfirmModal.jsx";
 export default function PanelQuestionsPage() {
   const location = useLocation();
   const { data: questions, loading, error, reload } = useFetch(() => questionService.list(), []);
-  // El filtro de categoría vive en la URL (?categoria=...) para poder enlazarlo desde el resumen
+  // category filter lives in the URL (?categoria=...) so the overview page can link to it
   const [params, setParams] = useSearchParams();
   const category = params.get("categoria") ?? "";
   const [search, setSearch] = useState("");

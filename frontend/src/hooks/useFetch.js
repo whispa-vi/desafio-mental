@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
-// Ejecuta una petición y guarda los tres estados: cargando, error y datos.
-// `deps` funciona como en useEffect: si cambian, se vuelve a pedir.
+// runs a request and keeps loading / error / data state
+// `deps` work like useEffect deps - refetches when they change
 export function useFetch(fetcher, deps = []) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -12,7 +12,7 @@ export function useFetch(fetcher, deps = []) {
   const run = useCallback(fetcher, deps);
 
   useEffect(() => {
-    let active = true; // evita guardar una respuesta vieja si el componente cambió
+    let active = true; // don't set state from a stale response
     setLoading(true);
     setError(null);
     run()

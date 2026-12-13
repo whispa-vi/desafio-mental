@@ -1,6 +1,6 @@
 # Desafío Mental
 
-Parcial II — Plataformas de Desarrollo (Da Vinci).
+Parcial II — Plataformas de Desarrollo.
 
 Nueva versión de la plataforma de preguntas y respuestas del Parcial I: el frontend en **React** y el backend en **Node.js + Express** con una **API REST**. Los usuarios, las preguntas y las partidas se guardan en una base de datos en el servidor.
 
@@ -10,7 +10,6 @@ Nueva versión de la plataforma de preguntas y respuestas del Parcial I: el fron
 |---|---|
 | Backend | Node.js, Express 5, Prisma 6 (ORM), SQLite, Joi (validación), bcrypt (contraseñas), jsonwebtoken (JWT), cors, nodemon |
 | Frontend | React 19, Vite 8, React Router 7 (Context API, hooks propios, React Portal para las ventanas modales) |
-| Pruebas de la API | Colección de Postman en `postman/` |
 
 ## Requisitos
 
@@ -26,19 +25,46 @@ desafio_mental_web_js/
 ├── backend/              API REST (Express + Prisma + SQLite)
 │   ├── prisma/           esquema, migraciones y datos iniciales (seed)
 │   └── src/              código del servidor (patrón MVC)
-├── frontend/             aplicación React (Vite)
-│   └── src/
-│       ├── api/          cliente HTTP y una función por endpoint
-│       ├── context/      sesión del usuario (AuthContext)
-│       ├── hooks/        useAuth, useFetch, useTimer
-│       ├── components/   componentes reutilizables y rutas protegidas
-│       ├── pages/        pantallas del juego
-│       ├── panel/        panel de administración (/panel)
-│       └── utils/        formato de fechas y duración
-└── postman/              colección y entorno de Postman para probar la API
+└── frontend/             aplicación React (Vite)
+    └── src/
+        ├── api/          cliente HTTP y una función por endpoint
+        ├── context/      sesión del usuario (AuthContext)
+        ├── hooks/        useAuth, useFetch, useTimer
+        ├── components/   componentes reutilizables y rutas protegidas
+        ├── pages/        pantallas del juego
+        ├── panel/        panel de administración (/panel)
+        └── utils/        formato de fechas y duración
 ```
 
 Para usar la aplicación hay que tener **los dos servidores iniciados a la vez**, cada uno en su propia terminal: primero el backend y después el frontend.
+
+## Inicio rápido
+
+Desde la carpeta raíz del proyecto (`desafio_mental_web_js/`):
+
+**Terminal 1 — backend** (puerto 3000)
+
+```bash
+cd backend
+npm install
+copy .env.example .env
+npx prisma migrate dev
+npm run dev
+```
+
+En macOS / Linux, en lugar de `copy` usar `cp .env.example .env`.
+
+**Terminal 2 — frontend** (puerto 5173)
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Abrir <http://localhost:5173>. Administrador: `admin` / `Admin1234` (panel en <http://localhost:5173/panel/login>).
+
+Los pasos con explicaciones están a continuación.
 
 ## Instalación y ejecución del backend
 
@@ -109,15 +135,24 @@ El inicio de sesión es con **nombre de usuario** y contraseña. El registro pú
 
 ## Instalación y ejecución del frontend
 
-En **otra terminal** (el backend tiene que seguir funcionando), dentro de la carpeta `frontend`:
+Abrir **otra terminal** en la carpeta raíz del proyecto (el backend tiene que seguir funcionando).
+
+**1. Entrar a la carpeta `frontend` e instalar las dependencias**
 
 ```bash
 cd frontend
 npm install
+```
+
+Si la terminal está en `backend/`, usar `cd ../frontend`.
+
+**2. Iniciar la aplicación**
+
+```bash
 npm run dev
 ```
 
-Abrir <http://localhost:5173> en el navegador.
+**3. Abrir <http://localhost:5173> en el navegador.**
 
 El frontend se conecta a `http://localhost:3000/api`. Si el backend usa otra dirección o puerto, crear `frontend/.env` a partir de `frontend/.env.example` y cambiar `VITE_API_URL`; después reiniciar `npm run dev`.
 
@@ -140,6 +175,7 @@ El frontend se conecta a `http://localhost:3000/api`. Si el backend usa otra dir
 
 - La sesión se guarda en el navegador (solo el token) y se recupera al volver a entrar; «Cerrar sesión» la termina.
 - Las rutas con sesión redirigen al login. La protección real está en el backend (401/403).
+- Si se recarga la página durante una partida, esa partida queda registrada como abandonada (igual que en el Parcial I).
 
 ### Panel de administración
 
@@ -155,7 +191,6 @@ Interfaz aparte, con su propio inicio de sesión y menú lateral. Solo entran us
 | `/panel/usuarios` | Usuarios registrados y su rol |
 
 Dirección: <http://localhost:5173/panel/login> (usuario `admin`, contraseña `Admin1234`).
-- Si se recarga la página durante una partida, esa partida queda registrada como abandonada (igual que en el Parcial I).
 
 ## API REST
 
@@ -208,16 +243,6 @@ Todas las respuestas de error tienen el formato `{ "message": "..." }` (los erro
 | 409 | Conflicto: usuario o email ya registrado, preguntas insuficientes, partida terminada, pregunta ya respondida |
 | 500 | Error interno del servidor |
 
-## Probar la API con Postman
-
-1. En Postman: **Import** → seleccionar los dos archivos de `postman/`:
-   - `desafio_mental.postman_collection.json` — las solicitudes con sus pruebas;
-   - `desafio_mental.postman_environment.json` — el entorno con `baseUrl` y los tokens.
-2. Elegir el entorno **«Desafío Mental — local»** (arriba a la derecha).
-3. Con el servidor iniciado, ejecutar las carpetas **en orden** (0 → 8) o toda la colección con **Run collection**. El login (carpeta 2) guarda los tokens en el entorno y las carpetas siguientes los usan.
-
-La colección tiene 58 solicitudes con pruebas automáticas. Al ejecutarla por segunda vez, la solicitud 1.1 (registro) devuelve 409 porque el usuario de prueba ya existe; para empezar de cero: `npm run db:reset`.
-
 ## Decisiones de diseño
 
 - **Las respuestas correctas solo las conoce el servidor.** Las preguntas se envían al jugador de a una y sin la respuesta correcta; el servidor valida cada respuesta, calcula puntaje y rachas, y no acepta respuestas fuera de tiempo (15 s por pregunta más un margen de 3 s), repetidas ni de otra pregunta.
@@ -235,5 +260,5 @@ La colección tiene 58 solicitudes con pruebas automáticas. Al ejecutarla por s
 | `ENOENT ... .env` | Ejecutar los comandos dentro de `backend/` |
 | `EADDRINUSE :::3000` | El puerto está ocupado: cerrar el otro servidor o definir `PORT=3001` en `.env` |
 | `EPERM: operation not permitted, rename ... query_engine` (Windows) | Detener el servidor (`Ctrl+C`), ejecutar `npx prisma generate` y volver a iniciarlo |
-| `connect ECONNREFUSED 127.0.0.1:3000` (Postman) | El servidor no está iniciado: `npm run dev` |
+| `connect ECONNREFUSED 127.0.0.1:3000` | El servidor no está iniciado: `npm run dev` |
 | «No se pudo conectar con el servidor» (en la aplicación) | El backend no está iniciado o usa otro puerto: `npm run dev` en `backend/` o revisar `VITE_API_URL` |

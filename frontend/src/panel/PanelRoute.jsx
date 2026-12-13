@@ -2,8 +2,8 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 import Message from "../components/Message.jsx";
 
-// Todo /panel: solo ADMIN. Sin sesión o con rol USER → login del panel.
-// La protección real está en el servidor (401/403).
+// everything under /panel is ADMIN only. no session or USER role -> panel login
+// the real check is on the server anyway (401/403)
 export default function PanelRoute() {
   const { user, isAdmin, restoring } = useAuth();
   const location = useLocation();

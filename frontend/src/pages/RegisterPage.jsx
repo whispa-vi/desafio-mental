@@ -8,7 +8,7 @@ import AuthTabs from "../components/AuthTabs.jsx";
 const EMPTY = { username: "", email: "", password: "", confirmPassword: "" };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Datos -> Array<String>   (mismas reglas y mensajes que el Parcial I; el servidor vuelve a validar)
+// Data -> Array<String>   (same rules/messages as Parcial I, the server validates again anyway)
 function validate(data) {
   const { username, email, password, confirmPassword } = data;
   if (!username.trim() || !email.trim() || !password || !confirmPassword) {
@@ -35,7 +35,7 @@ export default function RegisterPage() {
     event.preventDefault();
     const found = validate(form);
     setErrors(found);
-    if (found.length > 0) return; // los datos ingresados se conservan
+    if (found.length > 0) return; // keep what the user typed
 
     setSending(true);
     try {

@@ -1,5 +1,5 @@
-// Partidas iniciadas en esta pestaña. Vive en memoria: al recargar la página se vacía,
-// y la partida en curso queda abandonada (mismo comportamiento que el Parcial I).
+// games started in this tab. in-memory only, so a page reload wipes it
+// and the current game ends up abandoned (same as Parcial I)
 const activeGames = new Set();
 
 export const gameSession = {

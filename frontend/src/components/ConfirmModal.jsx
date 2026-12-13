@@ -1,6 +1,6 @@
 import Modal from "./Modal.jsx";
 
-// Confirmación (reemplaza a confirm() del Parcial I)
+// confirm dialog (replaces the confirm() we used in Parcial I)
 export default function ConfirmModal({ title, children, confirmText, onConfirm, onCancel, busy }) {
   return (
     <Modal title={title} onClose={busy ? undefined : onCancel}>

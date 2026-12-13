@@ -1,4 +1,4 @@
-// Barra de progreso (0–100). tone: verde, rojo, marron o vacío (oscuro).
+// progress bar 0-100. tone: verde, rojo, marron, or empty for the dark one
 export default function ProgressBar({ value, tone = "", label }) {
   const width = Math.max(0, Math.min(100, value));
   return (

@@ -1,4 +1,4 @@
-// Cliente HTTP: todas las peticiones a la API pasan por acá.
+// http client, every API request goes through here
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000/api";
 const TOKEN_KEY = "desafio-mental-token";
 
@@ -8,7 +8,7 @@ export const tokenStorage = {
   clear: () => localStorage.removeItem(TOKEN_KEY),
 };
 
-// Error con el código HTTP y el detalle que envía el servidor
+// error with the status code + whatever details the server sent
 export class ApiError extends Error {
   constructor(status, message, errors = []) {
     super(message);
@@ -17,7 +17,7 @@ export class ApiError extends Error {
   }
 }
 
-// Lo registra AuthContext: qué hacer si el token venció (401)
+// set by AuthContext - what to do when the token expires (401)
 let onUnauthorized = () => {};
 export function setUnauthorizedHandler(handler) {
   onUnauthorized = handler;

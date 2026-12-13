@@ -18,7 +18,7 @@ export class StatsModel {
     return { category, ...categoryStats(category)(games) };
   }
 
-  // Top 10 de partidas completadas: puntaje ↓, duración ↑, fecha ↑ (criterios del Parcial I)
+  // top 10 finished games: score desc, duration asc, date asc (same order as Parcial I)
   static async ranking() {
     const games = await prisma.game.findMany({
       where: { status: "COMPLETADA" },

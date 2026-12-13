@@ -1,4 +1,4 @@
-/* Estilos del Parcial I (styles.css), adaptados a React. Agregados al final: navegación, modal, formulario de preguntas. */
+/* styles from Parcial I (styles.css) adapted for React. New stuff at the bottom: nav, modal, question form */
 :root {
     --bg: #F4EFE7;
     --panel: #EAE2D6;
@@ -325,7 +325,7 @@ form input {
     to { transform: rotate(360deg); }
 }
 
-/* partida */
+/* game */
 .cabecera-partida {
     display: flex;
     justify-content: space-between;
@@ -409,7 +409,7 @@ form input {
     margin-left: auto;
 }
 
-/* resultados */
+/* results */
 .destacado {
     margin: 0 0 18px;
     font-size: 18px;
@@ -442,9 +442,9 @@ form input {
     }
 }
 
-/* ---- agregados para la versión React ---- */
+/* ---- added for the React version ---- */
 
-/* Los enlaces con aspecto de botón (Link de React Router) */
+/* Router Links styled as buttons */
 a.btn {
     display: inline-flex;
     align-items: center;
@@ -469,7 +469,7 @@ a.btn {
     text-decoration: underline;
 }
 
-/* Navegación entre secciones */
+/* nav */
 .nav {
     max-width: 640px;
     margin: 0 auto;
@@ -494,18 +494,18 @@ a.btn {
     color: var(--bg);
 }
 
-/* Ranking: fila del usuario actual */
+/* ranking: current user's row */
 .lista li.propio {
     background: var(--surface);
 }
 
-/* Botones dentro de una fila de lista */
+/* buttons inside list rows */
 .acciones-fila {
     display: flex;
     gap: 6px;
 }
 
-/* Ventana modal (React Portal) */
+/* modal (React Portal) */
 .modal-fondo {
     position: fixed;
     inset: 0;
@@ -536,7 +536,7 @@ a.btn {
     color: var(--soft);
 }
 
-/* Formulario de preguntas */
+/* question form */
 .form-pregunta {
     display: flex;
     flex-direction: column;
@@ -596,7 +596,7 @@ textarea:focus {
     }
 }
 
-/* ---- Panel de administración (/panel): interfaz aparte con menú lateral ---- */
+/* ---- admin panel (/panel): separate UI with a sidebar ---- */
 .panel {
     min-height: 100vh;
     display: grid;
@@ -708,7 +708,7 @@ textarea:focus {
     padding: 0 16px;
 }
 
-/* Login del panel */
+/* panel login */
 .panel-login {
     min-height: 100vh;
     display: flex;
@@ -731,7 +731,7 @@ textarea:focus {
     margin-top: 8px;
 }
 
-/* Tablas del panel */
+/* panel tables */
 .tabla-scroll {
     overflow-x: auto;
     background: #fff;
@@ -822,9 +822,9 @@ textarea:focus {
     }
 }
 
-/* ---- Elementos tomados de los diseños (Stitch), con la paleta y la tipografía del Parcial I ---- */
+/* ---- bits taken from the Stitch mockups, using the Parcial I colors and fonts ---- */
 
-/* Barra de progreso */
+/* progress bar */
 .barra {
     height: 8px;
     border-radius: 999px;
@@ -854,7 +854,7 @@ textarea:focus {
     margin-top: 20px;
 }
 
-/* Menú: categorías y cantidad como tarjetas seleccionables */
+/* menu: category + amount as selectable cards */
 .nueva-partida .nota {
     margin-bottom: 0;
 }
@@ -904,7 +904,7 @@ textarea:focus {
     color: var(--muted);
 }
 
-/* Menú: dominio de temas */
+/* menu: topic mastery */
 .dominio .nota {
     margin-bottom: 12px;
 }
@@ -924,7 +924,7 @@ textarea:focus {
     font-size: 14px;
 }
 
-/* Partida: panel superior */
+/* game: top bar */
 .partida {
     display: flex;
     flex-direction: column;
@@ -1002,7 +1002,7 @@ textarea:focus {
     margin-bottom: 6px;
 }
 
-/* Partida: opciones con letra */
+/* game: lettered options */
 .pregunta-card .nota {
     margin-bottom: 6px;
 }
@@ -1044,7 +1044,7 @@ textarea:focus {
     color: #fff;
 }
 
-/* Partida: aviso del resultado de la respuesta */
+/* game: answer feedback banner */
 .banner {
     display: flex;
     flex-direction: column;
@@ -1064,7 +1064,7 @@ textarea:focus {
     background: var(--red);
 }
 
-/* Resultados */
+/* results page */
 .resultados-hero {
     text-align: center;
     margin-bottom: 16px;
@@ -1153,7 +1153,7 @@ textarea:focus {
     color: var(--red);
 }
 
-/* Ranking: podio */
+/* ranking: podium */
 .podio {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1209,7 +1209,7 @@ textarea:focus {
     vertical-align: middle;
 }
 
-/* Acceso: pestañas Ingresar / Registrarme */
+/* auth: login / sign up tabs */
 .tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;

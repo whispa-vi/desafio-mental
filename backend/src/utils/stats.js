@@ -1,4 +1,4 @@
-// Estadísticas del Parcial I, adaptadas a los datos de la base.
+// stats from Parcial I, adapted to the DB data
 import { percentage } from "./gameRules.js";
 
 // Array<Function> -> Function
@@ -7,11 +7,11 @@ export const compose = (functions) => (value) => functions.reduce((result, fn) =
 // Array<Game> -> Array<Game>
 export const onlyCompleted = (games) => games.filter((game) => game.status === "COMPLETADA");
 
-// Array<Game> -> Array<Answer>   (cada respuesta con la categoría de su partida)
+// Array<Game> -> Array<Answer>   (each answer gets its game's category)
 export const answersOf = (games) =>
   games.flatMap((game) => game.answers.map((answer) => ({ category: game.category, isCorrect: answer.isCorrect })));
 
-// Array<Answer> -> Array<Answer>   (sin las preguntas que quedaron sin responder al abandonar)
+// Array<Answer> -> Array<Answer>   (drops questions left unanswered when the game was abandoned)
 export const onlyAnswered = (answers) => answers.filter((answer) => answer.isCorrect !== null);
 
 // String -> Function
@@ -26,7 +26,7 @@ export function summarizeAnswers(answers) {
 // String -> Function
 export const maxOf = (field) => (games) => games.reduce((max, game) => (game[field] > max ? game[field] : max), 0);
 
-// Array<Game> -> Object   (estadísticas del menú: solo partidas completadas)
+// Array<Game> -> Object   (menu stats, finished games only)
 export function menuStats(games) {
   const completed = onlyCompleted(games);
   const answers = compose([answersOf, onlyAnswered, summarizeAnswers])(completed);
@@ -39,10 +39,10 @@ export function menuStats(games) {
   };
 }
 
-// String -> Function   (composición: seleccionar → transformar → calcular)
+// String -> Function   (compose: select -> map -> calculate)
 export const categoryStats = (category) => compose([answersOf, onlyAnswered, byCategory(category), summarizeAnswers]);
 
-// Array<Game> -> { completed, abandoned, score }   (recursiva, como resumirHistorial del Parcial I)
+// Array<Game> -> { completed, abandoned, score }   (recursive, like resumirHistorial in Parcial I)
 export function summarizeHistory(games) {
   if (games.length === 0) {
     return { completed: 0, abandoned: 0, score: 0 };

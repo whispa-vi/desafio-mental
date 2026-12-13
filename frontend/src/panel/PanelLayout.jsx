@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 
-// Estructura del panel: menú lateral + contenido (como un panel de administración)
+// panel layout: sidebar + content, typical admin dashboard
 export default function PanelLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();

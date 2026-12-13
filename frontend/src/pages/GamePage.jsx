@@ -7,7 +7,7 @@ import ConfirmModal from "../components/ConfirmModal.jsx";
 import Countdown from "../components/Countdown.jsx";
 import ProgressBar from "../components/ProgressBar.jsx";
 
-const PAUSE_MS = 2000; // tiempo para ver la corrección antes de la siguiente pregunta
+const PAUSE_MS = 2000; // how long to show the feedback before the next question
 const LETTERS = ["A", "B", "C", "D"];
 
 export default function GamePage() {
@@ -15,7 +15,7 @@ export default function GamePage() {
   const location = useLocation();
   const game = location.state?.game;
 
-  // Si la página se recargó o se entró por la URL, la partida no se puede continuar
+  // page was reloaded or opened straight from the URL -> game can't continue
   if (!game || game.id !== id || !gameSession.isActive(id)) {
     return <InterruptedGame id={id} />;
   }
@@ -43,7 +43,7 @@ function GamePlay({ game }) {
   useEffect(() => () => clearTimeout(nextTimeout.current), []);
 
   const answer = async (selectedIndex) => {
-    if (phaseRef.current !== "answering") return; // un solo envío por pregunta
+    if (phaseRef.current !== "answering") return; // only one submit per question
     changePhase("sending");
     try {
       const result = await gameService.answer(game.id, question.questionId, selectedIndex);
@@ -73,7 +73,7 @@ function GamePlay({ game }) {
     try {
       await gameService.abandon(game.id);
     } catch {
-      // si ya había terminado, igual se vuelve al menú
+      // if it was already over, just go back to the menu anyway
     }
     gameSession.end(game.id);
     navigate("/", { replace: true, state: { message: "La partida quedó registrada como abandonada." } });
@@ -106,7 +106,7 @@ function GamePlay({ game }) {
 
   return (
     <section className="partida">
-      {/* Panel superior: datos de la partida */}
+      {/* top bar with game info */}
       <div className="card partida-panel">
         <div className="partida-fila">
           <span className="chip">{game.category} · Pregunta {question.order} de {question.total}</span>
@@ -115,7 +115,7 @@ function GamePlay({ game }) {
           </button>
         </div>
         <div className="pills">
-          {/* key: con cada pregunta nueva el reloj vuelve a empezar */}
+          {/* key resets the timer on every new question */}
           <Countdown
             key={question.questionId}
             seconds={question.seconds}
@@ -132,7 +132,7 @@ function GamePlay({ game }) {
         <ProgressBar value={progress} label="Progreso de la partida" />
       </div>
 
-      {/* La pregunta */}
+      {/* question */}
       <div className="card pregunta-card">
         <p className="nota">{question.points} puntos</p>
         <h1 className="enunciado">{question.statement}</h1>
@@ -150,7 +150,7 @@ function GamePlay({ game }) {
         {phase === "sending" && <Message type="cargando">Enviando respuesta...</Message>}
       </div>
 
-      {/* Resultado de la respuesta */}
+      {/* answer feedback */}
       {feedback && (
         <div className={feedback.isCorrect ? "banner ok" : "banner error"} role="status">
           <b>{bannerTitle}</b>
@@ -179,7 +179,7 @@ function GamePlay({ game }) {
   );
 }
 
-// Partida que no se puede continuar: se registra como abandonada
+// game can't be resumed, mark it as abandoned
 function InterruptedGame({ id }) {
   const done = useRef(false);
   useEffect(() => {

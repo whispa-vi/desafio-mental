@@ -5,7 +5,7 @@ export default function Layout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  // Durante la partida no se muestra la navegación (solo se sale con «Salir»)
+  // hide the nav during a game, the only way out is the Exit button
   const playing = pathname.startsWith("/partida/");
 
   const handleLogout = () => {

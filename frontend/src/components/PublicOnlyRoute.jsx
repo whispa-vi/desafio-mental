@@ -2,7 +2,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 import Message from "./Message.jsx";
 
-// Login y registro: si ya hay sesión, ir al menú
+// login/register - if already logged in, go to the menu
 export default function PublicOnlyRoute() {
   const { user, restoring } = useAuth();
   if (restoring) {

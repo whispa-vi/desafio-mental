@@ -5,7 +5,7 @@ import { tokenStorage, setUnauthorizedHandler, ApiError } from "../api/client.js
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  // true mientras se recupera la sesión guardada al abrir la aplicación
+  // true while we restore the saved session on app load
   const [restoring, setRestoring] = useState(() => Boolean(tokenStorage.get()));
 
   const logout = useCallback(() => {
@@ -13,12 +13,12 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
-  // Si el servidor responde 401 (token vencido o inválido), se cierra la sesión
+  // server returned 401 (expired/invalid token) -> log out
   useEffect(() => {
     setUnauthorizedHandler(logout);
   }, [logout]);
 
-  // Recuperar la sesión: hay token guardado → pedir el perfil al servidor
+  // restore session: if there's a saved token, fetch the profile
   useEffect(() => {
     if (!tokenStorage.get()) return;
     authService
@@ -28,7 +28,7 @@ export function AuthProvider({ children }) {
       .finally(() => setRestoring(false));
   }, []);
 
-  // requiredRole: el panel solo acepta ADMIN. Si el rol no coincide, la sesión no se guarda.
+  // requiredRole: the panel only allows ADMIN. wrong role = session isn't saved
   const login = useCallback(async (username, password, requiredRole) => {
     const { token, user: loggedUser } = await authService.login({ username, password });
     if (requiredRole && loggedUser.role !== requiredRole) {

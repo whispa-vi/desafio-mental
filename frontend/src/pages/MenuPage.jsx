@@ -21,7 +21,7 @@ export default function MenuPage() {
   const location = useLocation();
   const stats = useFetch(() => statsService.me(), []);
   const categories = useFetch(() => questionService.categories(), []);
-  // Porcentaje de aciertos en cada categoría (una petición por categoría)
+  // % correct per category (one request per category)
   const mastery = useFetch(
     () => Promise.all((categories.data ?? []).map((c) => statsService.byCategory(c.category))),
     [categories.data]
@@ -32,7 +32,7 @@ export default function MenuPage() {
   const [startMessage, setStartMessage] = useState(location.state?.message ? { type: "info", text: location.state.message } : null);
   const [starting, setStarting] = useState(false);
 
-  // Mientras no se elija otra, se usa la primera categoría
+  // default to the first category until the user picks one
   const selectedCategory = category || (categories.data?.[0]?.category ?? "");
   const selectedCount = categories.data?.find((c) => c.category === selectedCategory)?.count ?? 0;
   const totalQuestions = categories.data?.reduce((sum, c) => sum + c.count, 0) ?? 0;

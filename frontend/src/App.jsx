@@ -21,15 +21,15 @@ import PanelUsersPage from "./panel/PanelUsersPage.jsx";
 export default function App() {
   return (
     <Routes>
-      {/* ---------- Juego ---------- */}
+      {/* ---------- game ---------- */}
       <Route element={<Layout />}>
-        {/* Solo sin sesión */}
+        {/* logged out only */}
         <Route element={<PublicOnlyRoute />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/registro" element={<RegisterPage />} />
         </Route>
 
-        {/* Con sesión (cualquier rol) */}
+        {/* logged in (any role) */}
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<MenuPage />} />
           <Route path="/partida/:id" element={<GamePage />} />
@@ -39,7 +39,7 @@ export default function App() {
         </Route>
       </Route>
 
-      {/* ---------- Panel de administración (interfaz aparte) ---------- */}
+      {/* ---------- admin panel (separate UI) ---------- */}
       <Route path="/panel/login" element={<PanelLoginPage />} />
       <Route path="/panel" element={<PanelRoute />}>
         <Route element={<PanelLayout />}>

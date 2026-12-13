@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-// Pestañas «Ingresar / Registrarme» arriba de los formularios de acceso
+// Login / Sign up tabs above the auth forms
 export default function AuthTabs() {
   return (
     <nav className="tabs" aria-label="Acceso">

@@ -1,4 +1,4 @@
-// Una función por cada endpoint de la API.
+// one function per API endpoint
 import { api } from "./client.js";
 
 const query = (params) => {

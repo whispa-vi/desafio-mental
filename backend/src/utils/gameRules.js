@@ -1,12 +1,12 @@
-// Reglas de la partida, iguales a las del Parcial I.
+// game rules, same as Parcial I
 export const SECONDS_PER_QUESTION = 15;
 export const PAUSE_MS = 2000;
-// Margen para la demora de la red: una respuesta se acepta hasta 15 s + 3 s.
+// some slack for network lag: answers are accepted up to 15s + 3s
 export const GRACE_MS = 3000;
 
 // Array<Question>, Number, Number -> Array<Question>
-// Igual que seleccionarPreguntas del Parcial I: toma `amount` preguntas seguidas,
-// empezando en `start` y volviendo al principio. Si no alcanzan, devuelve [].
+// same idea as seleccionarPreguntas from Parcial I: takes `amount` questions in a row
+// starting at `start`, wrapping around to the beginning. Returns [] if there aren't enough
 export function selectQuestions(questions, amount, start) {
   if (questions.length < amount) {
     return [];

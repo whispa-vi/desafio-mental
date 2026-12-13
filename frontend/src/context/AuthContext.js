@@ -1,4 +1,4 @@
 import { createContext } from "react";
 
-// Sesión del usuario: la completa <AuthProvider>, se lee con useAuth()
+// user session - filled in by <AuthProvider>, read it with useAuth()
 export const AuthContext = createContext(null);

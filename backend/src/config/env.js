@@ -1,5 +1,5 @@
-// Carga las variables de backend/.env en process.env.
-// Este archivo se importa PRIMERO en server.js.
+// loads backend/.env into process.env
+// must be the first import in server.js
 process.loadEnvFile();
 
 if (!process.env.JWT_SECRET) {

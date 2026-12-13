@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 
-// Ventana modal con React Portal: se dibuja en #modal-root, fuera del árbol de la página.
+// modal via React Portal, renders into #modal-root outside the page tree
 export default function Modal({ title, children, onClose }) {
   useEffect(() => {
     const onKey = (event) => event.key === "Escape" && onClose?.();

@@ -1,6 +1,6 @@
 import { useTimer } from "../hooks/useTimer.js";
 
-// Segundos que quedan, en una «pastilla»; en los últimos 5 se pone roja.
+// seconds left shown as a pill, turns red for the last 5
 export default function Countdown({ seconds, running, onExpire }) {
   const left = useTimer(seconds, { running, onExpire });
   return (

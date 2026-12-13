@@ -1,4 +1,4 @@
-// Un número con su descripción (tarjetas de estadísticas). children: algo extra debajo (por ejemplo, una barra).
+// stat card: a number + label. children go underneath (e.g. a progress bar)
 export default function StatCard({ value, label, tone, children }) {
   return (
     <div className="stat">

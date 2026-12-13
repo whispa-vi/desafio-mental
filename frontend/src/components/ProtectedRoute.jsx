@@ -2,7 +2,7 @@ import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 import Message from "./Message.jsx";
 
-// Solo con sesión iniciada; si no, al login
+// logged in users only, otherwise redirect to login
 export default function ProtectedRoute() {
   const { user, restoring } = useAuth();
   const location = useLocation();

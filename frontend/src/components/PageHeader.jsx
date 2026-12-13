@@ -1,4 +1,4 @@
-// Encabezado de sección (bloque «bienvenida» del Parcial I)
+// section header (the "welcome" block from Parcial I)
 export default function PageHeader({ title, children }) {
   return (
     <div className="bienvenida">

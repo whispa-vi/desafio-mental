@@ -8,7 +8,7 @@ import ErrorMessage from "../components/ErrorMessage.jsx";
 
 const EMPTY = { category: "", statement: "", options: ["", "", "", ""], correctIndex: 0, points: 10 };
 
-// Una página para crear (/panel/preguntas/nueva) y editar (/panel/preguntas/:id)
+// same page for create (/panel/preguntas/nueva) and edit (/panel/preguntas/:id)
 export default function PanelQuestionFormPage() {
   const { id } = useParams();
   const editing = Boolean(id);
@@ -24,7 +24,7 @@ export default function PanelQuestionFormPage() {
         <h1>{editing ? "Modificar pregunta" : "Nueva pregunta"}</h1>
         <Link to="/panel/preguntas" className="btn ghost">Volver a la lista</Link>
       </header>
-      {/* key: al cambiar de pregunta el formulario arranca con sus datos */}
+      {/* key so the form resets with the new question's data */}
       <QuestionForm
         key={id ?? "nueva"}
         initial={question.data ?? EMPTY}

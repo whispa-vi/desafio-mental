@@ -16,7 +16,7 @@ export default function ResultsPage() {
   const [startError, setStartError] = useState(null);
   const [starting, setStarting] = useState(false);
 
-  // «Revancha»: misma categoría y cantidad (como «Nueva partida» del Parcial I)
+  // "Rematch": same category and amount (like "Nueva partida" in Parcial I)
   const playAgain = async () => {
     setStarting(true);
     try {
