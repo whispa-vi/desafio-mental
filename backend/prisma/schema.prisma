@@ -6,7 +6,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -32,8 +32,8 @@ model User {
 
 model Question {
   id           String       @id @default(uuid())
-  category     String
-  statement    String
+  category     String       @db.VarChar(50)
+  statement    String       @db.VarChar(300)
   options      Json         
   correctIndex Int          
   points       Int
@@ -45,7 +45,7 @@ model Game {
   id             String       @id @default(uuid())
   userId         String
   user           User         @relation(fields: [userId], references: [id])
-  category       String
+  category       String       @db.VarChar(50)
   totalQuestions Int          
   score          Int          @default(0)
   correct        Int          @default(0)
