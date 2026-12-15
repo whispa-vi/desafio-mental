@@ -2,22 +2,22 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 import FormField from "../components/FormField.jsx";
-import Message from "../components/Message.jsx";
+import { useToast } from "../hooks/useToast.js";
 import AuthTabs from "../components/AuthTabs.jsx";
 
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const toast = useToast();
   const [username, setUsername] = useState(location.state?.username ?? "");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState(location.state?.message ? { type: "ok", text: location.state.message } : null);
   const [sending, setSending] = useState(false);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (username.trim() === "" || password === "") {
-      setMessage({ type: "error", text: "Completá el usuario y la contraseña." });
+      toast.warning("Completá el usuario y la contraseña.");
       return;
     }
     setSending(true);
@@ -25,7 +25,7 @@ export default function LoginPage() {
       await login(username.trim(), password);
       navigate(location.state?.from ?? "/", { replace: true });
     } catch (error) {
-      setMessage({ type: "error", text: error.message });
+      toast.error(error.message);
       setSending(false);
     }
   };
@@ -42,7 +42,6 @@ export default function LoginPage() {
           {sending ? "Ingresando..." : "Ingresar"}
         </button>
       </form>
-      {message && <Message type={message.type}>{message.text}</Message>}
       <p className="cambio">
         ¿No tenés cuenta? <Link to="/registro" className="enlace">Registrate</Link>
       </p>

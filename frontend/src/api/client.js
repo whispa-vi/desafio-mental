@@ -23,6 +23,12 @@ export function setUnauthorizedHandler(handler) {
   onUnauthorized = handler;
 }
 
+// set by ToastProvider - what to show when the server says "no permission" (403)
+let onForbidden = () => {};
+export function setForbiddenHandler(handler) {
+  onForbidden = handler;
+}
+
 export async function request(method, path, body) {
   const token = tokenStorage.get();
   const headers = {};
@@ -43,10 +49,14 @@ export async function request(method, path, body) {
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
+    const message = data?.message ?? "Ocurrió un error inesperado";
     if (response.status === 401 && token) {
       onUnauthorized();
     }
-    throw new ApiError(response.status, data?.message ?? "Ocurrió un error inesperado", data?.errors ?? []);
+    if (response.status === 403) {
+      onForbidden(message);
+    }
+    throw new ApiError(response.status, message, data?.errors ?? []);
   }
   return data;
 }

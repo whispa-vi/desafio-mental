@@ -1,14 +1,20 @@
 import { useMemo, useState } from "react";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch.js";
+import { useToast } from "../hooks/useToast.js";
 import { questionService } from "../api/services.js";
 import FormField from "../components/FormField.jsx";
 import Message from "../components/Message.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
+import QuestionFormModal from "./QuestionFormModal.jsx";
+
+const NEW_QUESTION = "new"; // marker for the create modal
 
 export default function PanelQuestionsPage() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const toast = useToast();
   const { data: questions, loading, error, reload } = useFetch(() => questionService.list(), []);
   // category filter lives in the URL (?categoria=...) so the overview page can link to it
   const [params, setParams] = useSearchParams();
@@ -16,7 +22,9 @@ export default function PanelQuestionsPage() {
   const [search, setSearch] = useState("");
   const [deleting, setDeleting] = useState(null);
   const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState(location.state?.message ? { type: "ok", text: location.state.message } : null);
+  // null = closed, NEW_QUESTION = create, a question object = edit
+  // the overview page can open the create modal directly (state.openNew)
+  const [formQuestion, setFormQuestion] = useState(location.state?.openNew ? NEW_QUESTION : null);
 
   const categories = useMemo(() => [...new Set((questions ?? []).map((q) => q.category))].sort(), [questions]);
 
@@ -33,20 +41,31 @@ export default function PanelQuestionsPage() {
     setBusy(true);
     try {
       await questionService.remove(deleting.id);
-      setNotice({ type: "ok", text: "Pregunta eliminada." });
+      toast.success("Pregunta eliminada.");
       reload();
     } catch (err) {
-      setNotice({ type: "error", text: err.message });
+      // 403 already shows its own toast from the API client
+      if (err.status !== 403) toast.error(err.message);
     }
     setBusy(false);
     setDeleting(null);
+  };
+
+  const closeForm = () => {
+    setFormQuestion(null);
+    // forget "openNew" so a page reload doesn't open the modal again
+    if (location.state?.openNew) navigate(location.pathname + location.search, { replace: true });
+  };
+  const afterSave = () => {
+    closeForm();
+    reload();
   };
 
   return (
     <>
       <header className="panel-header">
         <h1>Preguntas</h1>
-        <Link to="/panel/preguntas/nueva" className="btn">Nueva pregunta</Link>
+        <button type="button" className="btn" onClick={() => setFormQuestion(NEW_QUESTION)}>Nueva pregunta</button>
       </header>
 
       <div className="fila">
@@ -57,7 +76,6 @@ export default function PanelQuestionsPage() {
         <FormField id="panelBuscar" label="Buscar" type="search" placeholder="Texto de la pregunta u opción" value={search} onChange={(e) => setSearch(e.target.value)} />
       </div>
 
-      {notice && <Message type={notice.type}>{notice.text}</Message>}
       {loading && <Message type="cargando">Cargando preguntas...</Message>}
       {error && <ErrorMessage error={error} onRetry={reload} />}
 
@@ -80,8 +98,8 @@ export default function PanelQuestionsPage() {
                     <td>{q.options[q.correctIndex]}</td>
                     <td className="num">{q.points}</td>
                     <td className="acciones-celda">
-                      <Link to={`/panel/preguntas/${q.id}`} className="btn ghost sm">Editar</Link>
-                      <button type="button" className="btn ghost sm peligro" onClick={() => { setNotice(null); setDeleting(q); }}>Eliminar</button>
+                      <button type="button" className="btn ghost sm" onClick={() => setFormQuestion(q)}>Editar</button>
+                      <button type="button" className="btn ghost sm peligro" onClick={() => setDeleting(q)}>Eliminar</button>
                     </td>
                   </tr>
                 ))}
@@ -89,6 +107,15 @@ export default function PanelQuestionsPage() {
             </table>
           </div>
         </>
+      )}
+
+      {formQuestion && (
+        <QuestionFormModal
+          question={formQuestion === NEW_QUESTION ? null : formQuestion}
+          categories={categories}
+          onClose={closeForm}
+          onSaved={afterSave}
+        />
       )}
 
       {deleting && (

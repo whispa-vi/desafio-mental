@@ -1256,3 +1256,148 @@ textarea:focus {
         transition: none;
     }
 }
+
+/* toasts (pop-up notifications, ToastProvider) */
+.toasts {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(360px, calc(100vw - 32px));
+    pointer-events: none;
+}
+.toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 12px 12px 14px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--ink);
+    box-shadow: 0 8px 24px rgba(43, 41, 37, 0.15);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    animation: toast-entrar 0.2s ease-out;
+}
+.toast.success {
+    border-left-color: var(--green);
+}
+.toast.error {
+    border-left-color: var(--red);
+}
+.toast.warning {
+    border-left-color: #c98a12;
+}
+.toast-icono {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    color: #fff;
+    background: var(--ink);
+}
+.toast.success .toast-icono {
+    background: var(--green);
+}
+.toast.error .toast-icono {
+    background: var(--red);
+}
+.toast.warning .toast-icono {
+    background: #c98a12;
+}
+.toast-texto {
+    flex: 1;
+    line-height: 1.4;
+}
+.toast-cerrar {
+    flex-shrink: 0;
+    border: 0;
+    background: none;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0 2px;
+}
+.toast-cerrar:hover {
+    color: var(--ink);
+}
+@keyframes toast-entrar {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+}
+@media (max-width: 480px) {
+    .toasts {
+        top: 12px;
+        width: calc(100vw - 24px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .toast {
+        animation: none;
+    }
+}
+
+/* dropdown list of <select> in the project colors (customizable select).
+   Chrome/Edge and the Android app support it, other browsers keep their native list */
+@supports (appearance: base-select) {
+    select,
+    select::picker(select) {
+        appearance: base-select;
+    }
+    select {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+    }
+    select::picker-icon {
+        color: var(--muted);
+        transition: rotate 0.2s;
+    }
+    select:open::picker-icon {
+        rotate: 180deg;
+    }
+    select::picker(select) {
+        /* always open below the field; flip up only if there is no room below */
+        position-area: block-end span-inline-end;
+        position-try-order: normal;
+        position-try-fallbacks: flip-block;
+        min-width: anchor-size(width);
+        margin-top: 6px;
+        padding: 6px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: 0 8px 24px rgba(43, 41, 37, 0.15);
+    }
+    select option {
+        padding: 10px 12px;
+        border-radius: 8px;
+        color: var(--ink);
+        cursor: pointer;
+    }
+    select option::checkmark {
+        display: none;
+    }
+    select option:hover,
+    select option:focus-visible {
+        background: var(--panel);
+        outline: none;
+    }
+    select option:checked {
+        background: var(--ink);
+        color: #fff;
+        font-weight: 600;
+    }
+}

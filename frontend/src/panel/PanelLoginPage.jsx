@@ -3,15 +3,16 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 import FormField from "../components/FormField.jsx";
 import Message from "../components/Message.jsx";
+import { useToast } from "../hooks/useToast.js";
 
 // separate login screen for the panel, admins only
 export default function PanelLoginPage() {
   const { user, isAdmin, restoring, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const toast = useToast();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
   const [sending, setSending] = useState(false);
 
   if (restoring) {
@@ -24,7 +25,7 @@ export default function PanelLoginPage() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (username.trim() === "" || password === "") {
-      setError("Completá el usuario y la contraseña.");
+      toast.warning("Completá el usuario y la contraseña.");
       return;
     }
     setSending(true);
@@ -32,7 +33,7 @@ export default function PanelLoginPage() {
       await login(username.trim(), password, "ADMIN");
       navigate(location.state?.from ?? "/panel", { replace: true });
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
       setSending(false);
     }
   };
@@ -51,7 +52,6 @@ export default function PanelLoginPage() {
           <FormField id="panelClave" label="Contraseña" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
           <button type="submit" className="btn full" disabled={sending}>{sending ? "Ingresando..." : "Ingresar al panel"}</button>
         </form>
-        {error && <Message type="error">{error}</Message>}
         <p className="cambio"><Link to="/" className="enlace">Ir al juego</Link></p>
       </section>
     </div>

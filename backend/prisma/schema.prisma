@@ -31,14 +31,24 @@ model User {
 }
 
 model Question {
-  id           String       @id @default(uuid())
-  category     String       @db.VarChar(50)
-  statement    String       @db.VarChar(300)
-  options      Json         
-  correctIndex Int          
-  points       Int
-  active       Boolean      @default(true)
-  answers      GameAnswer[]
+  id        String       @id @default(uuid())
+  category  String       @db.VarChar(50)
+  statement String       @db.VarChar(300)
+  points    Int
+  active    Boolean      @default(true)
+  options   Option[]
+  answers   GameAnswer[]
+}
+
+model Option {
+  id         String   @id @default(uuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  text       String   @db.VarChar(150)
+  position   Int
+  isCorrect  Boolean  @default(false)
+
+  @@unique([questionId, position])
 }
 
 model Game {

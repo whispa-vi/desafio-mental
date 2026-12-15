@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { gameService } from "../api/services.js";
 import { gameSession } from "../utils/gameSession.js";
+import { useToast } from "../hooks/useToast.js";
 import Message from "../components/Message.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
 import Countdown from "../components/Countdown.jsx";
@@ -24,6 +25,7 @@ export default function GamePage() {
 
 function GamePlay({ game }) {
   const navigate = useNavigate();
+  const toast = useToast();
   const [question, setQuestion] = useState(game.question);
   const [score, setScore] = useState(game.score);
   const [streak, setStreak] = useState(0);
@@ -54,6 +56,7 @@ function GamePlay({ game }) {
       nextTimeout.current = setTimeout(() => {
         if (result.finished) {
           gameSession.end(game.id);
+          toast.success(`¡Partida finalizada! Sumaste ${result.score} puntos.`);
           navigate(`/resultados/${game.id}`, { replace: true });
         } else {
           setQuestion(result.next);
@@ -76,7 +79,8 @@ function GamePlay({ game }) {
       // if it was already over, just go back to the menu anyway
     }
     gameSession.end(game.id);
-    navigate("/", { replace: true, state: { message: "La partida quedó registrada como abandonada." } });
+    toast.warning("La partida quedó registrada como abandonada y no suma al ranking.");
+    navigate("/", { replace: true });
   };
 
   const optionClass = (index) => {

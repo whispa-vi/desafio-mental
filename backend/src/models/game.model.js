@@ -5,9 +5,12 @@ import {
   SECONDS_PER_QUESTION, PAUSE_MS, GRACE_MS,
 } from "../utils/gameRules.js";
 import { summarizeHistory } from "../utils/stats.js";
+import { optionsInclude, toQuestionDto } from "../utils/questionShape.js";
 
 const STATUS_FROM_QUERY = { completada: "COMPLETADA", abandonada: "ABANDONADA" };
-const withAnswers = { answers: { include: { question: true }, orderBy: { order: "asc" } } };
+const withAnswers = {
+  answers: { include: { question: { include: optionsInclude } }, orderBy: { order: "asc" } },
+};
 
 function secondsBetween(from, to) {
   return Math.round((to - from) / 1000);
@@ -20,7 +23,7 @@ function toPlayerQuestion(answer, total) {
     order: answer.order,
     total,
     statement: answer.question.statement,
-    options: answer.question.options,
+    options: answer.question.options.map((option) => option.text),
     points: answer.question.points,
     seconds: SECONDS_PER_QUESTION,
   };
@@ -40,6 +43,11 @@ function toSummary(game) {
 }
 
 export class GameModel {
+  // used by the resourceExists middleware: the user's own game or null
+  static async findOwnBasic(id, req) {
+    return await prisma.game.findFirst({ where: { id, userId: req.user.id } });
+  }
+
   // user's own game or 404 (don't leak that someone else's game exists)
   static async findOwn(userId, gameId) {
     const game = await prisma.game.findUnique({ where: { id: gameId }, include: withAnswers });
@@ -106,11 +114,12 @@ export class GameModel {
     if (current.questionId !== questionId) {
       throw new HttpError(409, "Esa no es la pregunta actual de la partida");
     }
+    const { correctIndex } = toQuestionDto(current.question);
 
     const now = new Date();
     const late = current.shownAt && now - current.shownAt > SECONDS_PER_QUESTION * 1000 + GRACE_MS;
     const timedOut = selectedIndex === null || Boolean(late);
-    const isCorrect = !timedOut && selectedIndex === current.question.correctIndex;
+    const isCorrect = !timedOut && selectedIndex === correctIndex;
     const points = isCorrect ? current.question.points : 0;
     const currentStreak = isCorrect ? game.currentStreak + 1 : 0;
     const bestStreak = Math.max(game.bestStreak, currentStreak);
@@ -147,7 +156,7 @@ export class GameModel {
     return {
       isCorrect,
       timedOut,
-      correctIndex: current.question.correctIndex,
+      correctIndex,
       pointsEarned: points,
       score: gameData.score,
       correct: gameData.correct,
@@ -186,19 +195,22 @@ export class GameModel {
       durationSec: game.durationSec,
       answers: game.answers
         .filter((answer) => answer.isCorrect !== null)
-        .map((answer) => ({
-          order: answer.order,
-          statement: answer.question.statement,
-          options: answer.question.options,
-          selectedIndex: answer.selectedIndex,
-          correctIndex: answer.question.correctIndex,
-          isCorrect: answer.isCorrect,
-          points: answer.points,
-          // seconds it took to answer, counted from when the question was shown
-          seconds: answer.shownAt && answer.answeredAt
-            ? Math.max(0, Math.round((answer.answeredAt - answer.shownAt) / 100) / 10)
-            : null,
-        })),
+        .map((answer) => {
+          const question = toQuestionDto(answer.question);
+          return {
+            order: answer.order,
+            statement: question.statement,
+            options: question.options,
+            selectedIndex: answer.selectedIndex,
+            correctIndex: question.correctIndex,
+            isCorrect: answer.isCorrect,
+            points: answer.points,
+            // seconds it took to answer, counted from when the question was shown
+            seconds: answer.shownAt && answer.answeredAt
+              ? Math.max(0, Math.round((answer.answeredAt - answer.shownAt) / 100) / 10)
+              : null,
+          };
+        }),
     };
   }
 

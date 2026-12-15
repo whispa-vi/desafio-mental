@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 import FormField from "../components/FormField.jsx";
 import Message from "../components/Message.jsx";
+import { useToast } from "../hooks/useToast.js";
 import AuthTabs from "../components/AuthTabs.jsx";
 
 const EMPTY = { username: "", email: "", password: "", confirmPassword: "" };
@@ -25,6 +26,7 @@ function validate(data) {
 export default function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
+  const toast = useToast();
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState([]);
   const [sending, setSending] = useState(false);
@@ -40,10 +42,10 @@ export default function RegisterPage() {
     setSending(true);
     try {
       const user = await register({ ...form, username: form.username.trim(), email: form.email.trim() });
-      navigate("/login", {
-        state: { username: user.username, message: `¡Cuenta creada! Ya podés iniciar sesión, ${user.username}.` },
-      });
+      toast.success(`¡Cuenta creada! Ya podés iniciar sesión, ${user.username}.`);
+      navigate("/login", { state: { username: user.username } });
     } catch (error) {
+      toast.error(error.message);
       setErrors(error.errors.length > 0 ? error.errors.map((e) => e.message) : [error.message]);
       setSending(false);
     }

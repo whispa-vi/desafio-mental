@@ -16,7 +16,7 @@ export default function PanelHomePage() {
     <>
       <header className="panel-header">
         <h1>Resumen</h1>
-        <Link to="/panel/preguntas/nueva" className="btn">Nueva pregunta</Link>
+        <Link to="/panel/preguntas" state={{ openNew: true }} className="btn">Nueva pregunta</Link>
       </header>
 
       {(categories.loading || users.loading) && <Message type="cargando">Cargando datos...</Message>}

@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth.js";
 import { useFetch } from "../hooks/useFetch.js";
+import { useToast } from "../hooks/useToast.js";
 import { questionService, statsService, gameService } from "../api/services.js";
 import { gameSession } from "../utils/gameSession.js";
 import PageHeader from "../components/PageHeader.jsx";
@@ -18,7 +19,7 @@ const AMOUNTS = [
 export default function MenuPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
+  const toast = useToast();
   const stats = useFetch(() => statsService.me(), []);
   const categories = useFetch(() => questionService.categories(), []);
   // % correct per category (one request per category)
@@ -29,7 +30,6 @@ export default function MenuPage() {
 
   const [category, setCategory] = useState("");
   const [amount, setAmount] = useState(5);
-  const [startMessage, setStartMessage] = useState(location.state?.message ? { type: "info", text: location.state.message } : null);
   const [starting, setStarting] = useState(false);
 
   // default to the first category until the user picks one
@@ -39,13 +39,14 @@ export default function MenuPage() {
 
   const startGame = async () => {
     setStarting(true);
-    setStartMessage(null);
     try {
       const game = await gameService.start(selectedCategory, amount);
       gameSession.start(game.id);
       navigate(`/partida/${game.id}`, { state: { game } });
     } catch (error) {
-      setStartMessage({ type: "error", text: error.message });
+      // 409 = not enough questions in that category -> warning, anything else -> error
+      if (error.status === 409) toast.warning(error.message);
+      else toast.error(error.message);
       setStarting(false);
     }
   };
@@ -117,7 +118,6 @@ export default function MenuPage() {
           <button type="button" className="btn full grande" onClick={startGame} disabled={starting || !selectedCategory}>
             {starting ? "Preparando..." : "¡Comenzar partida!"}
           </button>
-          {startMessage && <Message type={startMessage.type}>{startMessage.text}</Message>}
         </div>
       )}
 

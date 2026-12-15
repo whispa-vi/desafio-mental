@@ -1,20 +1,19 @@
 import { PrismaClient } from "@prisma/client";
  import bcrypt from "bcrypt";
  import { PREGUNTAS_INICIALES } from "./data/preguntas.js";
+ import { toOptionRows } from "../src/utils/questionShape.js";
 
  const prisma = new PrismaClient();
 
  async function main() {
-   for (const p of PREGUNTAS_INICIALES) {
-     const data = {
-       category: p.categoria,
-       statement: p.enunciado,
-       options: p.opciones,
-       correctIndex: p.correcta,
-       points: p.puntaje,
-     };
-     await prisma.question.upsert({ where: { id: p.id }, update: data, create: { id: p.id, ...data } });
-   }
+  for (const p of PREGUNTAS_INICIALES) {
+    const fields = { category: p.categoria, statement: p.enunciado, points: p.puntaje };
+    await prisma.question.upsert({
+      where: { id: p.id },
+      update: fields,
+      create: { id: p.id, ...fields, options: { create: toOptionRows(p.opciones, p.correcta) } },
+    });
+  }
 
    const password = await bcrypt.hash("Admin1234", 10);
    await prisma.user.upsert({

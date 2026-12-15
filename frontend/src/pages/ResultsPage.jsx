@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useFetch } from "../hooks/useFetch.js";
+import { useToast } from "../hooks/useToast.js";
 import { gameService } from "../api/services.js";
 import { gameSession } from "../utils/gameSession.js";
 import { formatDate, formatDuration } from "../utils/format.js";
@@ -12,8 +13,8 @@ import ErrorMessage from "../components/ErrorMessage.jsx";
 export default function ResultsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const toast = useToast();
   const { data: result, loading, error, reload } = useFetch(() => gameService.result(id), [id]);
-  const [startError, setStartError] = useState(null);
   const [starting, setStarting] = useState(false);
 
   // "Rematch": same category and amount (like "Nueva partida" in Parcial I)
@@ -24,7 +25,8 @@ export default function ResultsPage() {
       gameSession.start(game.id);
       navigate(`/partida/${game.id}`, { state: { game } });
     } catch (err) {
-      setStartError(err);
+      if (err.status === 409) toast.warning(err.message);
+      else toast.error(err.message);
       setStarting(false);
     }
   };
@@ -81,7 +83,6 @@ export default function ResultsPage() {
         </>
       )}
 
-      {startError && <Message type="error">{startError.message}</Message>}
       <div className="acciones detalle">
         <button type="button" className="btn" onClick={playAgain} disabled={starting}>
           {starting ? "Preparando..." : "¡Revancha! Jugar otra"}
