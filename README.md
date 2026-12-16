@@ -259,8 +259,8 @@ Mensajes emergentes arriba al centro de la pantalla que se cierran solos a los 4
 | Tipo | Cuándo aparece |
 |---|---|
 | Éxito | Registro correcto; pregunta creada, modificada o eliminada; partida finalizada |
-| Error | Inicio de sesión fallido (juego y panel); el servidor rechaza la petición por falta de permisos (403, se muestra automáticamente desde el cliente HTTP) o por datos inválidos |
-| Advertencia | Intentar iniciar una partida en una categoría sin preguntas suficientes; abandonar una partida; campos de login vacíos |
+| Error | Inicio de sesión fallido (juego y panel); el servidor rechaza la petición por falta de permisos (403, se muestra automáticamente desde el cliente HTTP) o por datos inválidos; intentar iniciar una partida en una categoría sin preguntas suficientes; campos de login vacíos |
+| Advertencia | Abandonar una partida |
 
 ### Ventanas modales
 

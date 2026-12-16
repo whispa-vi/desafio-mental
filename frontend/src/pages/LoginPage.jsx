@@ -17,7 +17,7 @@ export default function LoginPage() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (username.trim() === "" || password === "") {
-      toast.warning("Completá el usuario y la contraseña.");
+      toast.error("Completá el usuario y la contraseña.");
       return;
     }
     setSending(true);

@@ -1287,10 +1287,13 @@ textarea:focus {
     animation: toast-entrar 0.2s ease-out;
 }
 .toast.success {
-    border-left-color: var(--green);
+    background: #E3F0C8;
+    border-color: var(--green);
 }
 .toast.error {
-    border-left-color: var(--red);
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
 }
 .toast.warning {
     border-left-color: #c98a12;
@@ -1310,7 +1313,8 @@ textarea:focus {
     background: var(--green);
 }
 .toast.error .toast-icono {
-    background: var(--red);
+    background: #fff;
+    color: var(--red);
 }
 .toast.warning .toast-icono {
     background: #c98a12;
@@ -1331,6 +1335,10 @@ textarea:focus {
 }
 .toast-cerrar:hover {
     color: var(--ink);
+}
+.toast.error .toast-cerrar,
+.toast.error .toast-cerrar:hover {
+    color: #fff;
 }
 @keyframes toast-entrar {
     from { opacity: 0; transform: translateY(-8px); }

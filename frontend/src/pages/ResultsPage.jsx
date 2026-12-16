@@ -25,8 +25,7 @@ export default function ResultsPage() {
       gameSession.start(game.id);
       navigate(`/partida/${game.id}`, { state: { game } });
     } catch (err) {
-      if (err.status === 409) toast.warning(err.message);
-      else toast.error(err.message);
+      toast.error(err.message);
       setStarting(false);
     }
   };

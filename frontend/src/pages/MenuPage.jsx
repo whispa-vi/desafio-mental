@@ -44,9 +44,7 @@ export default function MenuPage() {
       gameSession.start(game.id);
       navigate(`/partida/${game.id}`, { state: { game } });
     } catch (error) {
-      // 409 = not enough questions in that category -> warning, anything else -> error
-      if (error.status === 409) toast.warning(error.message);
-      else toast.error(error.message);
+      toast.error(error.message);
       setStarting(false);
     }
   };
